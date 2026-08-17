@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Digit Neural Network Visualizer</title>
+    <meta name="description" content="Interactive real-time neural network visualization for handwritten digit recognition (0-9) built with Vanilla JavaScript and NumPy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 8L12 12L8 8"></path>
+                        <path d="M8 16L12 12L16 16"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Handwritten Digit Neural Visualizer</h1>
+                    <p class="subtitle">Draw a digit (0–9) to inspect real-time neural network layer activations</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <div class="badge">
+                    <span class="badge-label">Architecture</span>
+                    <span class="badge-value">784 &rarr; 64 &rarr; 10</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-label">Activation</span>
+                    <span class="badge-value">ReLU &rarr; Softmax</span>
+                </div>
+                <div class="badge badge-accent">
+                    <span class="badge-label">Test Accuracy</span>
+                    <span class="badge-value">98.48%</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Left Column: Input Drawing Canvas -->
+            <section class="card panel-drawing">
+                <div class="card-header">
+                    <h2 class="card-title">Interactive Canvas</h2>
+                    <span class="grid-spec">28 &times; 28 Input Grid</span>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="drawing-canvas" width="280" height="280" aria-label="Digit Drawing Canvas"></canvas>
+                </div>
+
+                <div class="canvas-controls">
+                    <div class="brush-control">
+                        <label for="brush-size" class="control-label">
+                            Brush: <span id="brush-size-val">2.0px</span>
+                        </label>
+                        <input type="range" id="brush-size" min="1" max="3" value="2" step="0.25">
+                    </div>
+                    <button class="btn btn-secondary" id="btn-clear" type="button">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Clear Canvas
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Column: Predictions & Neural Activations -->
+            <div class="panel-analysis">
+                <!-- Prediction Spotlight & Grid -->
+                <section class="card panel-predictions">
+                    <div class="card-header">
+                        <h2 class="card-title">Classification Output</h2>
+                        <div class="spotlight" id="prediction-spotlight">
+                            <span class="spotlight-label">Predicted Digit:</span>
+                            <span class="spotlight-digit" id="top-digit">&mdash;</span>
+                            <span class="spotlight-conf" id="top-confidence">0.0%</span>
+                        </div>
+                    </div>
+
+                    <div class="output-grid" id="output-grid">
+                        <div class="output-card" data-digit="0">
+                            <span class="digit-number">0</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="1">
+                            <span class="digit-number">1</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="2">
+                            <span class="digit-number">2</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="3">
+                            <span class="digit-number">3</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="4">
+                            <span class="digit-number">4</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="5">
+                            <span class="digit-number">5</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="6">
+                            <span class="digit-number">6</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="7">
+                            <span class="digit-number">7</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="8">
+                            <span class="digit-number">8</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                        <div class="output-card" data-digit="9">
+                            <span class="digit-number">9</span>
+                            <div class="confidence-track"><div class="confidence-fill"></div></div>
+                            <span class="confidence-value">0.0%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Network Activations Visualizer -->
+                <section class="card panel-visualizer">
+                    <div class="card-header">
+                        <h2 class="card-title">Real-Time Layer Activations</h2>
+                        <span class="viz-legend">
+                            <span class="legend-item"><span class="legend-color pos"></span> Positive</span>
+                            <span class="legend-item"><span class="legend-color neg"></span> Negative</span>
+                        </span>
+                    </div>
+                    <div class="viz-wrapper">
+                        <canvas id="network-canvas" aria-label="Neural Network Activation Visualization"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Handwritten Digit Recognition Neural Network &middot; Vanilla JavaScript &amp; NumPy Pipeline &middot; Released under the MIT License</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/weights.js"></script>
+    <script src="js/network.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
