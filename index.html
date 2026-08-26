@@ -7,23 +7,18 @@
     <meta name="description" content="Interactive real-time neural network visualization for handwritten digit recognition (0-9) built with Vanilla JavaScript and NumPy.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aguafina+Script&family=Ballet:opsz@16..72&family=Bitcount+Grid+Double:wght@100..900&family=Cinzel:wght@400..900&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Monoton&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Playwrite+AR+Guides&family=Questrial&family=Quicksand:wght@300..700&family=Rakkas&family=Ramsina&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-container">
         <header class="app-header">
             <div class="brand">
-                <div class="brand-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 8L12 12L8 8"></path>
-                        <path d="M8 16L12 12L16 16"></path>
-                    </svg>
-                </div>
                 <div>
                     <h1>Handwritten Digit Neural Visualizer</h1>
-                    <p class="subtitle">Draw a digit (0–9) to inspect real-time neural network layer activations</p>
+                    <p class="subtitle">Draw a digit (0 to 9) to inspect real-time neural network layer activations</p>
                 </div>
             </div>
             <div class="header-badges">
@@ -77,11 +72,11 @@
                 <section class="card panel-predictions">
                     <div class="card-header">
                         <h2 class="card-title">Classification Output</h2>
-                        <div class="spotlight" id="prediction-spotlight">
+                        <!-- <div class="spotlight" id="prediction-spotlight">
                             <span class="spotlight-label">Predicted Digit:</span>
                             <span class="spotlight-digit" id="top-digit">&mdash;</span>
                             <span class="spotlight-conf" id="top-confidence">0.0%</span>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="output-grid" id="output-grid">
@@ -143,8 +138,8 @@
                     <div class="card-header">
                         <h2 class="card-title">Real-Time Layer Activations</h2>
                         <span class="viz-legend">
-                            <span class="legend-item"><span class="legend-color pos"></span> Positive</span>
-                            <span class="legend-item"><span class="legend-color neg"></span> Negative</span>
+                            <span class="legend-item"><span class="legend-color pos"></span> +ive (Positive)</span>
+                            <span class="legend-item"><span class="legend-color neg"></span> -ive (Negative)</span>
                         </span>
                     </div>
                     <div class="viz-wrapper">
@@ -155,16 +150,16 @@
         </main>
 
         <footer class="app-footer">
-            <p>Handwritten Digit Recognition Neural Network &middot; Vanilla JavaScript &amp; NumPy Pipeline &middot; Released under the MIT License</p>
+            <p>Handwritten Digit Recognition Neural Network</p>
         </footer>
     </div>
 
     <!-- Scripts -->
-    <script src="data/weights.js"></script>
-    <script src="js/network.js"></script>
-    <script src="js/canvas.js"></script>
-    <script src="js/visualizer.js"></script>
-    <script src="js/main.js"></script>
+    <script src="data/weights.js?v=4"></script>
+    <script src="js/network.js?v=4"></script>
+    <script src="js/canvas.js?v=4"></script>
+    <script src="js/visualizer.js?v=4"></script>
+    <script src="js/main.js?v=4"></script>
 </body>
 </html>
 

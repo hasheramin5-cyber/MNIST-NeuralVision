@@ -64,7 +64,7 @@ class NetworkVisualizer {
         // Draw hidden layer
         this._drawHiddenLayer(ctx, w, hiddenY, padding);
 
-        // Draw output layer
+        // Draw output layer (0 to 9 circles)
         this._drawOutputLayer(ctx, w, outputY, padding);
 
         // Labels
@@ -92,12 +92,12 @@ class NetworkVisualizer {
 
             const activation = this.hiddenActivations[conn.from] || 0;
             const strength = Math.min(activation * conn.magnitude * 2, 1);
-            const baseAlpha = 0.05 + strength * 0.4;
+            const baseAlpha = 0.08 + strength * 0.5;
 
             if (conn.weight > 0) {
-                ctx.strokeStyle = `rgba(0, 255, 136, ${baseAlpha})`;
+                ctx.strokeStyle = `rgba(37, 99, 235, ${baseAlpha})`;
             } else {
-                ctx.strokeStyle = `rgba(255, 0, 170, ${baseAlpha})`;
+                ctx.strokeStyle = `rgba(220, 38, 38, ${baseAlpha})`;
             }
 
             ctx.beginPath();
@@ -167,8 +167,8 @@ class NetworkVisualizer {
             ctx.arc(x, y, radius, 0, Math.PI * 2);
 
             if (isWinner) {
-                ctx.fillStyle = `rgba(0, 245, 255, ${0.15 + activation * 0.3})`;
-                ctx.shadowColor = 'rgba(0, 245, 255, 0.5)';
+                ctx.fillStyle = `rgba(37, 99, 235, ${0.2 + activation * 0.4})`;
+                ctx.shadowColor = 'rgba(37, 99, 235, 0.6)';
                 ctx.shadowBlur = 15;
             } else {
                 ctx.fillStyle = `rgba(51, 51, 68, ${0.5 + activation * 0.5})`;
@@ -178,12 +178,12 @@ class NetworkVisualizer {
             ctx.shadowColor = 'transparent';
             ctx.shadowBlur = 0;
 
-            ctx.strokeStyle = isWinner ? '#00f5ff' : `rgba(100, 100, 150, ${0.3 + activation * 0.5})`;
+            ctx.strokeStyle = isWinner ? '#2563eb' : `rgba(100, 100, 150, ${0.3 + activation * 0.5})`;
             ctx.lineWidth = isWinner ? 2 : 1;
             ctx.stroke();
 
             // Digit label
-            ctx.fillStyle = isWinner ? '#00f5ff' : '#8888aa';
+            ctx.fillStyle = isWinner ? '#3b82f6' : '#8888aa';
             ctx.font = `${isWinner ? '600' : '400'} 13px "JetBrains Mono", monospace`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -194,8 +194,8 @@ class NetworkVisualizer {
                 ctx.beginPath();
                 ctx.arc(x, y, radius + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * activation);
                 ctx.strokeStyle = isWinner
-                    ? `rgba(0, 245, 255, ${0.6 + activation * 0.4})`
-                    : `rgba(0, 255, 136, ${activation * 0.6})`;
+                    ? `rgba(37, 99, 235, ${0.6 + activation * 0.4})`
+                    : `rgba(59, 130, 246, ${activation * 0.6})`;
                 ctx.lineWidth = 2;
                 ctx.stroke();
             }
